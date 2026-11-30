@@ -96,7 +96,11 @@ class SecurityAndProductionTest extends TestCase
 
     public function test_robots_txt_disallows_admin_area(): void
     {
-        $robots = file_get_contents(public_path('robots.txt'));
+        $robotsPath = is_file(base_path('robots.txt'))
+            ? base_path('robots.txt')
+            : public_path('robots.txt');
+
+        $robots = file_get_contents($robotsPath);
 
         $this->assertIsString($robots);
         $this->assertStringContainsString('Disallow: /admin', $robots);

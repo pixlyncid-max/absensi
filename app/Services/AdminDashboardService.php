@@ -55,6 +55,8 @@ class AdminDashboardService
         }
 
         $topInstitutions = (clone $baseQuery)
+            ->whereNotNull('institution')
+            ->where('institution', '!=', '')
             ->select('institution', DB::raw('COUNT(*) as total'))
             ->groupBy('institution')
             ->orderByDesc('total')

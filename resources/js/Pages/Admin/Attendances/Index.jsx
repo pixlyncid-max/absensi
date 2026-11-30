@@ -172,10 +172,10 @@ export default function Index({ attendances, seminars, filters }) {
                                             {person.full_name}
                                         </p>
                                         <p className="truncate text-xs text-nsa-ink-muted">
-                                            {person.email}
+                                            {person.email || '-'}
                                         </p>
                                         <p className="mt-0.5 truncate text-xs font-medium text-nsa-ink-secondary">
-                                            {person.institution}
+                                            {person.institution || '-'}
                                         </p>
                                     </div>
 

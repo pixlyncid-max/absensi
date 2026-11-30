@@ -176,11 +176,40 @@ class PublicAttendanceFlowTest extends TestCase
                 'email' => 'Format email tidak valid. Contoh: nama@email.com.',
                 'full_name' => 'Nama lengkap wajib diisi.',
                 'address' => 'Alamat minimal 5 karakter.',
-                'institution' => 'Asal instansi wajib diisi.',
                 'phone' => 'Nomor handphone minimal 8 digit.',
             ]);
 
         $this->assertDatabaseCount('attendances', 0);
+    }
+
+    public function test_participant_can_submit_with_only_full_name_and_address(): void
+    {
+        $seminar = Seminar::factory()->acceptingAttendance()->create();
+
+        $this->post("/s/{$seminar->slug}/absen", [
+            'email' => '',
+            'full_name' => 'Peserta Tanpa Email',
+            'address' => 'Jl. Perintis Kemerdekaan No. 1, Makassar',
+            'institution' => '',
+            'phone' => '',
+        ])->assertRedirect("/s/{$seminar->slug}/berhasil");
+
+        $this->post("/s/{$seminar->slug}/absen", [
+            'email' => '',
+            'full_name' => 'Peserta Kedua Tanpa Email',
+            'address' => 'Jl. Pettarani No. 2, Makassar',
+            'institution' => '',
+            'phone' => '',
+        ])->assertRedirect("/s/{$seminar->slug}/berhasil");
+
+        $this->assertDatabaseCount('attendances', 2);
+        $this->assertDatabaseHas('attendances', [
+            'seminar_id' => $seminar->id,
+            'full_name' => 'Peserta Tanpa Email',
+            'email' => null,
+            'institution' => null,
+            'phone' => null,
+        ]);
     }
 
     public function test_direct_visit_to_success_page_without_receipt_redirects_to_landing(): void

@@ -12,7 +12,7 @@ function validateField(name, rawValue) {
 
     switch (name) {
         case 'email':
-            if (!value) return 'Email wajib diisi.';
+            if (!value) return '';
             if (!EMAIL_PATTERN.test(value)) return 'Format email tidak valid. Contoh: nama@email.com.';
             return '';
         case 'full_name':
@@ -24,11 +24,11 @@ function validateField(name, rawValue) {
             if (value.length < 5) return 'Alamat minimal 5 karakter.';
             return '';
         case 'institution':
-            if (!value) return 'Asal instansi wajib diisi.';
+            if (!value) return '';
             if (value.length < 2) return 'Asal instansi minimal 2 karakter.';
             return '';
         case 'phone':
-            if (!value) return 'Nomor handphone wajib diisi.';
+            if (!value) return '';
             if (value.length < 8) return 'Nomor handphone minimal 8 digit.';
             if (!PHONE_PATTERN.test(value)) {
                 return 'Nomor handphone hanya boleh berisi angka, spasi, +, atau tanda hubung.';
@@ -160,14 +160,13 @@ export default function AttendanceForm({ seminar }) {
                                     type="email"
                                     inputMode="email"
                                     autoComplete="email"
-                                    label="Email"
+                                    label="Email (Opsional)"
                                     icon={<Mail className="h-4 w-4" />}
                                     placeholder="contoh@email.com"
                                     value={data.email}
                                     onChange={handleChange('email')}
                                     onBlur={handleBlur('email')}
                                     error={fieldError('email')}
-                                    required
                                     disabled={processing}
                                 />
 
@@ -208,14 +207,13 @@ export default function AttendanceForm({ seminar }) {
                                     name="institution"
                                     type="text"
                                     autoComplete="organization"
-                                    label="Asal Instansi"
+                                    label="Asal Instansi (Opsional)"
                                     icon={<Building2 className="h-4 w-4" />}
                                     placeholder="Contoh: Universitas Hasanuddin"
                                     value={data.institution}
                                     onChange={handleChange('institution')}
                                     onBlur={handleBlur('institution')}
                                     error={fieldError('institution')}
-                                    required
                                     disabled={processing}
                                 />
 
@@ -225,14 +223,13 @@ export default function AttendanceForm({ seminar }) {
                                     type="tel"
                                     inputMode="tel"
                                     autoComplete="tel"
-                                    label="Nomor Handphone"
+                                    label="Nomor Handphone (Opsional)"
                                     icon={<Phone className="h-4 w-4" />}
                                     placeholder="08xxxxxxxxxx"
                                     value={data.phone}
                                     onChange={handleChange('phone')}
                                     onBlur={handleBlur('phone')}
                                     error={fieldError('phone')}
-                                    required
                                     disabled={processing}
                                 />
 

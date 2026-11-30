@@ -41,12 +41,20 @@ class Attendance extends Model
     /**
      * Normalisasi email ke huruf kecil tanpa spasi agar aturan unik per seminar konsisten.
      *
-     * @return Attribute<string, string>
+     * @return Attribute<?string, ?string>
      */
     protected function email(): Attribute
     {
         return Attribute::make(
-            set: fn (string $value): string => mb_strtolower(trim($value)),
+            set: static function (?string $value): ?string {
+                if ($value === null) {
+                    return null;
+                }
+
+                $trimmed = mb_strtolower(trim($value));
+
+                return $trimmed === '' ? null : $trimmed;
+            },
         );
     }
 

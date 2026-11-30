@@ -23,11 +23,11 @@ function getInitials(name) {
 
 export default function Show({ attendance }) {
     const infoRows = [
-        { label: 'Email', value: attendance.email, icon: Mail },
+        { label: 'Email', value: attendance.email || '-', icon: Mail },
         { label: 'Nama Lengkap', value: attendance.full_name, icon: User },
         { label: 'Alamat', value: attendance.address, icon: Home },
-        { label: 'Asal Instansi', value: attendance.institution, icon: Building2 },
-        { label: 'Nomor Handphone', value: attendance.phone, icon: Phone },
+        { label: 'Asal Instansi', value: attendance.institution || '-', icon: Building2 },
+        { label: 'Nomor Handphone', value: attendance.phone || '-', icon: Phone },
     ];
 
     return (

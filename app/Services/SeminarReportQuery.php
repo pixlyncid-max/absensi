@@ -60,10 +60,10 @@ class SeminarReportQuery
                 $index + 1,
                 $attendedAt ? sprintf('%s %s', $attendedAt->format('d/m/Y H.i'), $tzLabel) : '-',
                 $attendance->full_name,
-                $attendance->email,
-                $attendance->institution,
+                $attendance->email ?: '-',
+                $attendance->institution ?: '-',
                 $attendance->address,
-                $attendance->phone,
+                $attendance->phone ?: '-',
             ];
         })->all();
 

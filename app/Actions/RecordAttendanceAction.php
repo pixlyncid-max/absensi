@@ -10,11 +10,11 @@ class RecordAttendanceAction
 {
     /**
      * @param  array{
-     *     email: string,
+     *     email?: ?string,
      *     full_name: string,
      *     address: string,
-     *     institution: string,
-     *     phone: string
+     *     institution?: ?string,
+     *     phone?: ?string
      * }  $data
      * @return array{attendance: Attendance, duplicate: bool}
      */
@@ -24,17 +24,20 @@ class RecordAttendanceAction
         ?string $ipAddress = null,
         ?string $userAgent = null,
     ): array {
-        $normalizedEmail = mb_strtolower(trim($data['email']));
+        $rawEmail = isset($data['email']) ? trim((string) $data['email']) : '';
+        $normalizedEmail = $rawEmail !== '' ? mb_strtolower($rawEmail) : null;
 
-        $existing = $seminar->attendances()
-            ->where('email', $normalizedEmail)
-            ->first();
+        if ($normalizedEmail !== null) {
+            $existing = $seminar->attendances()
+                ->where('email', $normalizedEmail)
+                ->first();
 
-        if ($existing !== null) {
-            return [
-                'attendance' => $existing,
-                'duplicate' => true,
-            ];
+            if ($existing !== null) {
+                return [
+                    'attendance' => $existing,
+                    'duplicate' => true,
+                ];
+            }
         }
 
         try {
@@ -42,8 +45,8 @@ class RecordAttendanceAction
                 'email' => $normalizedEmail,
                 'full_name' => $data['full_name'],
                 'address' => $data['address'],
-                'institution' => $data['institution'],
-                'phone' => $data['phone'],
+                'institution' => $data['institution'] ?? null,
+                'phone' => $data['phone'] ?? null,
                 'attended_at' => now(),
                 'ip_address' => $ipAddress,
                 'user_agent' => $userAgent,
@@ -54,15 +57,17 @@ class RecordAttendanceAction
                 'duplicate' => false,
             ];
         } catch (QueryException $exception) {
-            $duplicate = $seminar->attendances()
-                ->where('email', $normalizedEmail)
-                ->first();
+            if ($normalizedEmail !== null) {
+                $duplicate = $seminar->attendances()
+                    ->where('email', $normalizedEmail)
+                    ->first();
 
-            if ($duplicate !== null) {
-                return [
-                    'attendance' => $duplicate,
-                    'duplicate' => true,
-                ];
+                if ($duplicate !== null) {
+                    return [
+                        'attendance' => $duplicate,
+                        'duplicate' => true,
+                    ];
+                }
             }
 
             throw $exception;
