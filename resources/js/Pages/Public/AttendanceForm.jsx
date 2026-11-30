@@ -160,7 +160,7 @@ export default function AttendanceForm({ seminar }) {
                                     type="email"
                                     inputMode="email"
                                     autoComplete="email"
-                                    label="Email (Opsional)"
+                                    label="Email"
                                     icon={<Mail className="h-4 w-4" />}
                                     placeholder="contoh@email.com"
                                     value={data.email}
@@ -207,7 +207,7 @@ export default function AttendanceForm({ seminar }) {
                                     name="institution"
                                     type="text"
                                     autoComplete="organization"
-                                    label="Asal Instansi (Opsional)"
+                                    label="Asal Instansi"
                                     icon={<Building2 className="h-4 w-4" />}
                                     placeholder="Contoh: Universitas Hasanuddin"
                                     value={data.institution}
@@ -223,7 +223,7 @@ export default function AttendanceForm({ seminar }) {
                                     type="tel"
                                     inputMode="tel"
                                     autoComplete="tel"
-                                    label="Nomor Handphone (Opsional)"
+                                    label="Nomor Handphone"
                                     icon={<Phone className="h-4 w-4" />}
                                     placeholder="08xxxxxxxxxx"
                                     value={data.phone}
