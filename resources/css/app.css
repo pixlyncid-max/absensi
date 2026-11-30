@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+:root {
+    /* NSA Maritime Palette (verified WCAG AA) */
+    --nsa-navy: #0b2545;
+    --nsa-navy-soft: #133b6b;
+    --nsa-ocean: #0e5a8a;
+    --nsa-ocean-hover: #0a466d;
+    --nsa-ocean-active: #083756;
+    --nsa-aqua: #0ea5b7;
+    --nsa-aqua-tint: #e6f4f7;
+    --nsa-aqua-ink: #0b5e73;
+
+    /* Surfaces & Neutrals */
+    --nsa-sand: #f7f5f0;
+    --nsa-surface: #ffffff;
+    --nsa-surface-muted: #f0f4f8;
+    --nsa-border: #d9e2ec;
+    --nsa-border-strong: #7b93ab;
+
+    /* Text */
+    --nsa-ink: #0b2545;
+    --nsa-ink-secondary: #334e68;
+    --nsa-ink-muted: #486581;
+
+    /* Semantic States */
+    --nsa-success-bg: #e6f7f5;
+    --nsa-success-ink: #0f766e;
+    --nsa-warning-bg: #fef5e7;
+    --nsa-warning-ink: #8a4f00;
+    --nsa-danger-bg: #feeceb;
+    --nsa-danger-ink: #b42318;
+    --nsa-danger-border: #d92d20;
+
+    /* Radii (deliberate hierarchy, not uniform pills) */
+    --radius-nsa-sm: 0.5rem;
+    --radius-nsa-md: 0.75rem;
+    --radius-nsa-lg: 1.25rem;
+    --radius-nsa-xl: 1.75rem;
+
+    /* Shadows (selective elevation only) */
+    --shadow-nsa-card: 0 10px 30px -12px rgba(11, 37, 69, 0.12), 0 2px 6px -2px rgba(11, 37, 69, 0.06);
+    --shadow-nsa-button: 0 4px 12px -2px rgba(14, 90, 138, 0.28);
+    --shadow-nsa-nav: 0 -4px 20px -4px rgba(11, 37, 69, 0.1);
+}
+
+@theme {
+    /* Typography */
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Color Tokens */
+    --color-nsa-navy: var(--nsa-navy);
+    --color-nsa-navy-soft: var(--nsa-navy-soft);
+    --color-nsa-ocean: var(--nsa-ocean);
+    --color-nsa-ocean-hover: var(--nsa-ocean-hover);
+    --color-nsa-ocean-active: var(--nsa-ocean-active);
+    --color-nsa-aqua: var(--nsa-aqua);
+    --color-nsa-aqua-tint: var(--nsa-aqua-tint);
+    --color-nsa-aqua-ink: var(--nsa-aqua-ink);
+
+    --color-nsa-sand: var(--nsa-sand);
+    --color-nsa-surface: var(--nsa-surface);
+    --color-nsa-surface-muted: var(--nsa-surface-muted);
+    --color-nsa-border: var(--nsa-border);
+    --color-nsa-border-strong: var(--nsa-border-strong);
+
+    --color-nsa-ink: var(--nsa-ink);
+    --color-nsa-ink-secondary: var(--nsa-ink-secondary);
+    --color-nsa-ink-muted: var(--nsa-ink-muted);
+
+    --color-nsa-success-bg: var(--nsa-success-bg);
+    --color-nsa-success-ink: var(--nsa-success-ink);
+    --color-nsa-warning-bg: var(--nsa-warning-bg);
+    --color-nsa-warning-ink: var(--nsa-warning-ink);
+    --color-nsa-danger-bg: var(--nsa-danger-bg);
+    --color-nsa-danger-ink: var(--nsa-danger-ink);
+    --color-nsa-danger-border: var(--nsa-danger-border);
+
+    /* Radius Tokens */
+    --radius-nsa-sm: var(--radius-nsa-sm);
+    --radius-nsa-md: var(--radius-nsa-md);
+    --radius-nsa-lg: var(--radius-nsa-lg);
+    --radius-nsa-xl: var(--radius-nsa-xl);
+
+    /* Shadow Tokens */
+    --shadow-nsa-card: var(--shadow-nsa-card);
+    --shadow-nsa-button: var(--shadow-nsa-button);
+    --shadow-nsa-nav: var(--shadow-nsa-nav);
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        color: var(--nsa-ink);
+        background-color: var(--nsa-sand);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        color: var(--nsa-ink);
+    }
+
+    /* R-39: Pointer affordance for enabled interactive controls */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    [role='tab']:not([aria-disabled='true']),
+    [role='switch']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    input:disabled,
+    textarea:disabled,
+    select:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    /* R-32: High-contrast keyboard focus ring */
+    :focus-visible {
+        outline: 2px solid var(--nsa-ocean);
+        outline-offset: 2px;
+    }
+}
+
+/* Subtle fish-scale / water-ripple motif for hero background */
+.nsa-aquatic-pattern {
+    background-image: radial-gradient(
+        circle at 100% 150%,
+        rgba(14, 165, 183, 0.08) 24%,
+        rgba(255, 255, 255, 0.04) 25%,
+        rgba(255, 255, 255, 0.04) 28%,
+        transparent 29%
+    ),
+    radial-gradient(
+        circle at 0 150%,
+        rgba(14, 165, 183, 0.08) 24%,
+        rgba(255, 255, 255, 0.04) 25%,
+        rgba(255, 255, 255, 0.04) 28%,
+        transparent 29%
+    );
+    background-size: 44px 22px;
+}
+
+/* Subtle water-ripple rings for attendance success confirmation */
+@keyframes nsa-water-ripple {
+    0% {
+        transform: scale(0.92);
+        opacity: 0.55;
+    }
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+}
+
+.nsa-ripple-ring {
+    animation: nsa-water-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+.nsa-ripple-ring-delay {
+    animation: nsa-water-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
